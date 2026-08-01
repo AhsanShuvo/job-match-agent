@@ -1,0 +1,66 @@
+# Job Match Agent Configuration
+# Edit this file to customize your job search preferences
+
+# Job sources to scrape
+sources:
+  - name: hackernews
+    enabled: true
+    # Scrapes the monthly "Who's Hiring" thread
+  - name: remoteok
+    enabled: true
+    # Uses RemoteOK JSON API
+  - name: weworkremotely
+    enabled: true
+    # Parses WeWorkRemotely RSS feed
+  - name: devto
+    enabled: true
+    # Uses dev.to listings API
+
+# Job filters - only jobs matching these criteria will be considered
+filters:
+  keywords:
+    - software engineer
+    - backend developer
+    - full stack
+    - python
+    - .NET
+    - C#
+  location_preferences:
+    - remote
+    - worldwide
+  remote_only: false
+  min_seniority: mid  # junior, mid, senior, lead, staff
+  exclude_keywords:
+    - intern
+    - co-op
+
+# Resume configuration
+resume:
+  # S3 path or local file path
+  path: s3://your-bucket/resume.pdf
+  # Supported formats: pdf, md
+  format: pdf
+
+# Email configuration
+email:
+  recipient: your-email@example.com
+  sender: job-agent@yourdomain.com
+  # AWS SES region
+  ses_region: us-east-1
+
+# Ranking configuration
+ranking:
+  top_n: 8               # Number of jobs to include in email
+  min_score_threshold: 40 # Minimum match score (0-100) to include
+  model_id: anthropic.claude-sonnet-4-20250514
+
+# Schedule configuration
+schedule:
+  cron: "0 7 * * *"      # Every day at 7:00 AM
+  timezone: UTC
+
+# AWS configuration
+aws:
+  region: us-east-1
+  dynamodb_table: job-match-agent-dedup
+  s3_bucket: job-match-agent-data
